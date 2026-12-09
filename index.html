@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hamzi Roslan Portfolio</title>
+<meta name="claude:search" content="A simple personal portfolio with three project write-ups: AI meeting minutes, a database migration, and a fintech summit sponsorship drive. Bright cobalt header, rounded clickable cards, and diagrams where each step can be clicked to show what happened. Buttons link to a resume, LinkedIn and GitHub. Like a student's project portfolio site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, friendly and lively, still tidy enough for a recruiter
+   IDEA a project notebook: bold cover, then two projects you can click through step by step
+   PICTURE each project's flow drawn as clickable step chips; clicking one shows what happened there
+   COLOUR cobalt #1240e0 cover, white ground, coral #ff5a3c accent, pale #eef2ff panels; night #0a0d18
+   TYPE Plus Jakarta Sans 800 for headings, 400-600 for text
+   LAYOUT cover band full width with name + buttons + project cards; each project: title, step chips, detail, three columns */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#101320,#eef1fb);--mute:light-dark(#4d5570,#a8b0cc);--blue:#1240e0;--coral:#ff5a3c;--pale:light-dark(#eef2ff,#141a30);--rule:light-dark(#dde3f5,#252d4a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.08;letter-spacing:-.02em;margin:0}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1120px;margin:0 auto}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.cover{background:var(--blue);color:#fff;position:relative;overflow:hidden}
+.cover::after{content:"";position:absolute;right:-120px;top:-120px;width:380px;height:380px;border-radius:50%;background:var(--coral);opacity:.9}
+.cover .wrap{position:relative;z-index:1}
+.hi{font-size:18px;font-weight:600;opacity:.9}
+.cover h1{font-size:clamp(40px,7vw,72px);margin:6px 0 10px}
+.cover p{font-size:18px;max-width:52ch;margin:0;opacity:.95}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;border:2px solid #fff;color:#fff;text-decoration:none;font-weight:700;font-size:15px;transition:transform .15s,background .15s}
+.btn:hover,.btn:focus-visible{background:rgba(255,255,255,.15);transform:translateY(-2px)}
+.btn.main{background:#fff;color:var(--blue)}
+.btn.main:hover,.btn.main:focus-visible{background:#ffe9e4}
+.mail{display:block;margin-top:14px;font-size:14px;opacity:.85}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
+.card{display:flex;gap:16px;align-items:center;padding:20px;border-radius:16px;background:#fff;color:#101320;text-decoration:none;box-shadow:0 2px 0 rgba(0,0,0,.08);transition:transform .15s}
+.card:hover,.card:focus-visible{transform:translateY(-3px)}
+.card .n{flex:none;width:48px;height:48px;border-radius:12px;background:var(--coral);color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px}
+.card b{display:block;font-size:18px}
+.card span{font-size:15px;color:#4d5570}
+.card i{margin-left:auto;font-style:normal;font-weight:800;color:var(--blue);font-size:20px}
+@media(max-width:900px){.cards{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.cover::after{width:220px;height:220px;right:-90px;top:-90px}}
+</style>
+<header class="band cover" id="top"><div class="wrap">
+  <div class="hi">Hi, I'm</div>
+  <h1>Hamzi Roslan</h1>
+  <p>Final-year Information Systems student at NUS. Here are three projects I've worked on. Click through the steps to see what I did.</p>
+  <div class="btns">
+    <a class="btn main" href="resume.png">View my resume</a>
+    <a class="btn" href="https://www.linkedin.com/in/hamziroslan20">LinkedIn</a>
+    <a class="btn" href="https://github.com/zzimha">GitHub</a>
+  </div>
+  <span class="mail">hamzibroslan@gmail.com</span>
+  <nav class="cards" aria-label="Projects">
+    <a class="card" href="#minutes"><span class="n">1</span><span><b>AI meeting minutes</b><span>A full day of write-up cut to about 3 hours</span></span><i>→</i></a>
+    <a class="card" href="#cmdb"><span class="n">2</span><span><b>Database migration</b><span>Moving a portal to real-time data</span></span><i>→</i></a>
+    <a class="card" href="#fintech"><span class="n">3</span><span><b>Fintech Summit sponsorship</b><span>S$5,000 raised from 5 pitches</span></span><i>→</i></a>
+  </nav>
+</div></header>
+
+<style>
+.proj{border-bottom:1px solid var(--rule)}
+.ph{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 20px;margin-bottom:22px}
+.ph h2{font-size:clamp(30px,4.4vw,44px)}
+.tag{font-size:14px;font-weight:600;color:var(--blue);background:var(--pale);padding:6px 12px;border-radius:999px;white-space:nowrap}
+.flow{background:var(--pale);border-radius:20px;padding:clamp(16px,3vw,28px)}
+.hint{font-size:14px;color:var(--mute);margin:0 0 12px}
+.steps{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.step{font:inherit;font-weight:700;font-size:15px;min-height:46px;padding:0 16px;border-radius:12px;border:2px solid var(--blue);background:var(--bg);color:var(--ink);cursor:pointer;transition:transform .15s,background .15s}
+.step:hover{transform:translateY(-2px)}
+.step:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.step[aria-pressed=true]{background:var(--blue);color:#fff}
+.arrow{color:var(--blue);font-weight:800}
+.detail{margin-top:16px;background:var(--bg);border-radius:14px;padding:16px 18px;border-left:6px solid var(--coral);min-height:84px}
+.detail b{display:block;font-size:17px;margin-bottom:4px}
+.detail p{margin:0;color:var(--mute)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:28px}
+.cols h3{font-size:20px;margin-bottom:8px;color:var(--blue)}
+.cols p,.cols li{margin:0 0 8px}
+.cols ul{margin:0;padding-left:18px}
+.up{display:inline-block;margin-top:18px;font-weight:700;font-size:14px;color:var(--blue);text-decoration:none}
+@media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.arrow{display:none}.step{flex:1 1 40%}}
+</style>
+
+<section class="band proj" id="minutes"><div class="wrap">
+  <div class="ph"><h2>AI meeting minutes</h2><span class="tag">Synapxe · 2026</span></div>
+  <div class="flow" data-flow="a">
+    <p class="hint">Click a step</p>
+    <div class="steps"></div>
+    <div class="detail" aria-live="polite"></div>
+  </div>
+  <div class="cols">
+    <div><h3>Problem</h3><p>Our weekly 2-hour department meeting took a full day to write up by hand, so updates went out late.</p></div>
+    <div><h3>What I did</h3><ul>
+      <li>Asked the team if I could record the meetings.</li>
+      <li>Kept writing minutes by hand for a few weeks while I tested AI drafts against them.</li>
+      <li>Set up the flow above, with me checking every draft before it goes out.</li>
+    </ul></div>
+    <div><h3>Result</h3><p>It now takes about 3 hours, so minutes go out the same day. I'm writing a short guide so the team can keep using it, and moving it to Microsoft Copilot to follow data rules.</p></div>
+  </div>
+  <a class="up" href="#top">↑ Back to top</a>
+</div></section>
+
+<section class="band proj" id="cmdb"><div class="wrap">
+  <div class="ph"><h2>Database migration</h2><span class="tag">Synapxe · 2026</span></div>
+  <div class="flow" data-flow="b">
+    <p class="hint">Click a step</p>
+    <div class="steps"></div>
+    <div class="detail" aria-live="polite"></div>
+  </div>
+  <div class="cols">
+    <div><h3>Problem</h3><p>Our portal pulled data from an old database a few times a day, so people sometimes saw outdated info. The old database also had to be shut down.</p></div>
+    <div><h3>What I did</h3><ul>
+      <li>Owned the project across 2 engineering teams, moving the portal to real-time data.</li>
+      <li>Started weekly check-ins with both teams.</li>
+      <li>When one part fell behind during testing, I put together a new plan and presented it to senior stakeholders.</li>
+    </ul></div>
+    <div><h3>Result</h3><p>The new date was approved and the project is now in user testing. What I learned: raise delays early with a clear plan instead of rushing.</p></div>
+  </div>
+  <a class="up" href="#top">↑ Back to top</a>
+</div></section>
+
+
+<section class="band proj" id="fintech"><div class="wrap">
+  <div class="ph"><h2>Fintech Summit sponsorship</h2><span class="tag">NUS Fintech Society · 2024–2025</span></div>
+  <div class="flow" data-flow="c">
+    <p class="hint">Click a step</p>
+    <div class="steps"></div>
+    <div class="detail" aria-live="polite"></div>
+  </div>
+  <div class="cols">
+    <div><h3>Problem</h3><p>The NUS Fintech Summit needed sponsors to fund the event, and companies get a lot of sponsorship requests.</p></div>
+    <div><h3>What I did</h3><ul>
+      <li>Pitched to 5 companies as part of the business development team.</li>
+      <li>Instead of one generic deck, I tailored each pitch to what that company wanted, like brand visibility with students.</li>
+    </ul></div>
+    <div><h3>Result</h3><p>We secured S$5,000, about a third of the summit's total funding. It taught me to start from what the other side needs before asking for anything.</p></div>
+  </div>
+  <a class="up" href="#top">↑ Back to top</a>
+</div></section>
+
+<style>
+.foot{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;font-size:15px;color:var(--mute)}
+.foot a{color:var(--blue);font-weight:600}
+</style>
+<footer class="band"><div class="wrap foot">
+  <span>Hamzi Roslan · Information Systems, NUS</span>
+  <span>hamzibroslan@gmail.com · <a href="resume.png">Resume</a> · <a href="https://www.linkedin.com/in/hamziroslan20">LinkedIn</a> · <a href="https://github.com/zzimha">GitHub</a></span>
+</div></footer>
+
+<script>
+{
+const flows={
+  a:[["Record","With the team's OK, I record the meeting on a small voice recorder."],
+     ["Transcribe","The recording is turned into text automatically."],
+     ["AI draft","An AI model drafts the minutes and the action items, using notes I gave it about our projects."],
+     ["Speaker names","A small model running on my own laptop works out who said what, so the data stays local."],
+     ["I check it","I read every draft and fix anything wrong before it goes out. Nothing is sent without this step."],
+     ["Share","The minutes are saved to our notes and a summary email goes to the team the same day."]],
+  b:[["Before","The portal copied data from the old database a few times a day, so it could be hours out of date."],
+     ["Plan","I worked with 2 engineering teams on moving the portal to ask for data in real time instead."],
+     ["Build","Each team built its part, and we checked in every week to catch blockers early."],
+     ["Testing","System testing showed one part was behind. I wrote up what slipped and a realistic new date, and got it approved."],
+     ["User testing","Where we are now: the people who use the portal are testing it."],
+     ["Go live","Next: switch it on and retire the old database."]],
+  c:[["Understand","Before pitching, I looked at what each company would want from a student fintech event, like reaching students or showing their brand."],
+     ["Tailor","I adjusted each pitch to that company instead of sending the same deck to everyone."],
+     ["Pitch","I pitched to 5 companies."],
+     ["Result","We secured S$5,000, about a third of the summit's funding."]]
+};
+const esc=t=>t.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.querySelectorAll('.flow').forEach(box=>{
+  const data=flows[box.dataset.flow],steps=box.querySelector('.steps'),det=box.querySelector('.detail');
+  steps.innerHTML=data.map((d,i)=>`${i?'<span class="arrow" aria-hidden="true">→</span>':''}<button class="step" type="button" data-i="${i}" aria-pressed="false">${i+1}. ${esc(d[0])}</button>`).join('');
+  const show=i=>{steps.querySelectorAll('.step').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i));det.innerHTML=`<b>${esc(data[i][0])}</b><p>${esc(data[i][1])}</p>`;};
+  steps.addEventListener('click',e=>{const b=e.target.closest('.step');if(b)show(+b.dataset.i);});
+  steps.addEventListener('keydown',e=>{const cur=+(steps.querySelector('[aria-pressed=true]')?.dataset.i??0);
+    if(e.key==='ArrowRight'){e.preventDefault();const n=Math.min(cur+1,data.length-1);show(n);steps.querySelector(`[data-i="${n}"]`).focus();}
+    if(e.key==='ArrowLeft'){e.preventDefault();const n=Math.max(cur-1,0);show(n);steps.querySelector(`[data-i="${n}"]`).focus();}});
+  show(0);
+});
+}
+</script>
+</body>
+</html>
